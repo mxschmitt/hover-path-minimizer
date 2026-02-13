@@ -1,0 +1,564 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+/* ── Layout ── */
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.app-header h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.app-header p {
+  margin-top: 0.5rem;
+  color: #94a3b8;
+  font-size: 1.05rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── Routing / nav ── */
+
+.scenario-nav {
+  margin-bottom: 1.5rem;
+}
+
+.back-link {
+  color: #7c3aed;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.scenario-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.scenario-link:hover .hover-card.preview {
+  border-color: #7c3aed;
+  transform: translateY(-2px);
+}
+
+.scenario-page .hover-card {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ── Card ── */
+
+.hover-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.hover-card.preview {
+  cursor: pointer;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.card-number {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #7c3aed;
+  background: #7c3aed22;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+}
+
+.card-header h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.card-description {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ── Goal button ── */
+
+.goal-btn {
+  padding: 0.5rem 1.25rem;
+  border: 2px solid #334155;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: not-allowed;
+  background: #1e293b;
+  color: #475569;
+  transition: all 0.25s;
+}
+
+.goal-btn.unlocked {
+  border-color: #22c55e;
+  background: #22c55e22;
+  color: #4ade80;
+  cursor: pointer;
+}
+
+.goal-btn.unlocked:hover {
+  background: #22c55e44;
+}
+
+.goal-btn.clicked {
+  border-color: #7c3aed;
+  background: #7c3aed33;
+  color: #a78bfa;
+  cursor: default;
+}
+
+/* ── Hover zones (shared) ── */
+
+.hover-zone {
+  width: 100%;
+  min-height: 70px;
+  border: 2px dashed #334155;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #94a3b8;
+  transition: all 0.25s;
+  user-select: none;
+}
+
+.hover-zone:hover {
+  border-color: #7c3aed;
+  color: #c4b5fd;
+}
+
+/* ── 1. Simple ── */
+
+.hover-zone.simple:hover {
+  background: #7c3aed22;
+}
+
+/* ── 2. Sustained ── */
+
+.hover-zone.sustained {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #7c3aed33;
+  transition: width 0.1s linear;
+  border-radius: 6px;
+}
+
+.zone-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 3. Double ── */
+
+.hover-zone.double:hover {
+  background: #3b82f622;
+  border-color: #3b82f6;
+}
+
+/* ── 4. Sequence ── */
+
+.sequence-row {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.seq-box {
+  flex: 1;
+  min-height: 60px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.seq-box.seq-done {
+  border-style: solid;
+  color: #fff;
+}
+
+/* ── 5. Expanding ── */
+
+.hover-zone.expanding {
+  min-height: 50px;
+  max-height: 50px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.hover-zone.expanding.expanded {
+  min-height: 100px;
+  max-height: 100px;
+  border-color: #7c3aed;
+  background: #7c3aed11;
+}
+
+/* ── 6. Counter ── */
+
+.counter-dots {
+  display: flex;
+  gap: 6px;
+  margin-right: 0.75rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #475569;
+  transition: all 0.2s;
+}
+
+.dot.filled {
+  background: #7c3aed;
+  border-color: #7c3aed;
+}
+
+.hover-zone.counter {
+  gap: 0.5rem;
+}
+
+/* ── 7. Color Shift ── */
+
+.hover-zone.color-shift {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  border: none;
+  min-height: 80px;
+  border-radius: 8px;
+}
+
+/* ── 8. Maze ── */
+
+.maze-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: 180px;
+}
+
+.maze-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.maze-cell.wall {
+  background: #334155;
+}
+
+.maze-cell.wall.flash {
+  background: #ef4444;
+}
+
+.maze-cell.path {
+  background: #1e293b;
+  border: 2px dashed #475569;
+  color: #94a3b8;
+}
+
+.maze-cell.path.done {
+  background: #22c55e33;
+  border: 2px solid #22c55e;
+  color: #4ade80;
+}
+
+/* ── 9. Tooltip ── */
+
+.tooltip-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.hover-zone.tooltip-trigger {
+  position: relative;
+  width: 180px;
+  cursor: default;
+}
+
+.tooltip-popup {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #334155;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+  z-index: 10;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.tooltip-popup::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #334155;
+}
+
+/* ── 10. Chase ── */
+
+.chase-container {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  border: 2px dashed #334155;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.chase-target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.35rem 0.75rem;
+  background: #ef444444;
+  border: 2px solid #ef4444;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fca5a5;
+  white-space: nowrap;
+  transition: left 0.3s ease, top 0.3s ease;
+  cursor: default;
+}
+
+.chase-target.caught {
+  background: #22c55e33;
+  border-color: #22c55e;
+  color: #4ade80;
+  transition: none;
+}
+
+/* ── 11. Corners ── */
+
+.corners-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 180px;
+}
+
+.corner-cell {
+  min-height: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.corner-cell.corner-done {
+  background: #22c55e22;
+  border-color: #22c55e;
+  border-style: solid;
+  color: #4ade80;
+}
+
+/* ── 12. Simon ── */
+
+.simon-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 180px;
+  transition: transform 0.1s;
+}
+
+.simon-grid.simon-fail {
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+.simon-cell {
+  min-height: 60px;
+  border: 2px solid;
+  border-radius: 8px;
+  transition: background-color 0.15s;
+}
+
+.simon-cell.simon-highlight {
+  box-shadow: 0 0 16px currentColor;
+}
+
+.simon-status {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  text-align: center;
+  min-height: 1.2em;
+}
+
+/* ── 13. Apple Menu ── */
+
+.apple-menu-wrapper {
+  width: 100%;
+  position: relative;
+}
+
+.apple-nav {
+  display: flex;
+  background: #111827;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+}
+
+.apple-nav-item {
+  flex: 1;
+  padding: 0.65rem 0.5rem;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #94a3b8;
+  cursor: default;
+  transition: background 0.15s, color 0.15s;
+}
+
+.apple-nav-item:hover,
+.apple-nav-item.active {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.apple-dropdown {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  padding: 0.75rem;
+}
+
+.apple-dropdown-placeholder {
+  background: #1e293b;
+  border: 1px dashed #334155;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  padding: 1.5rem;
+  text-align: center;
+  color: #475569;
+  font-size: 0.85rem;
+}
+
+.apple-dropdown-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.4rem;
+}
+
+.apple-dropdown-link {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.apple-dropdown-link:hover {
+  background: #334155;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+.apple-dropdown-link.goal-done {
+  background: #22c55e22;
+  border-color: #22c55e;
+  color: #4ade80;
+}
+
+.goal-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  background: #7c3aed;
+  color: #fff;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
